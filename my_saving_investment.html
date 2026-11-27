@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>MY SAVING & INVESTMENT</title>
+<style>
+:root{--bg:#0d0e11;--panel:#17191e;--panel2:#20232a;--line:#2b2f38;--text:#f4f5f7;--muted:#9da3af;--green:#75d6a0;--red:#ff8585;--gold:#d9bd79}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#22252b 0,#0d0e11 38%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif} .wrap{max-width:1000px;margin:auto;padding:22px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:850;letter-spacing:1.5px;font-size:18px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px}
+h1{font-size:25px;margin:12px 0 4px}h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.card,.panel{background:linear-gradient(145deg,#1b1e24,#14161a);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 8px 24px #0002}
+.metric{font-size:24px;font-weight:800;margin:8px 0 4px;overflow-wrap:anywhere}.metric.green{color:var(--green)}.metric.gold{color:var(--gold)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px;font-weight:650;cursor:pointer;white-space:nowrap}.tab.active,button.primary{background:var(--gold);color:#171717;border-color:var(--gold)}button.danger{color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.panel{margin:13px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}input,select{width:100%;background:#0f1115;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;font-size:14px;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.progress{height:9px;background:#30343d;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--green);width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600} .tablewrap{overflow:auto}
+.positive{color:var(--green)}.negative{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:22px}.hidden{display:none!important}
+.note{background:#262319;border:1px solid #51472c;color:#e8d7a7;border-radius:12px;padding:12px;font-size:12px;line-height:1.6}
+footer{color:var(--muted);font-size:11px;line-height:1.7;margin-top:24px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{grid-column:span 2}.metric{font-size:20px}.grid2{grid-template-columns:1fr}.wrap{padding:17px 12px 45px}.formgrid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><div class="wrap">
+<header><div><div class="brand">🐯 MY <span>SAVING</span> & INVESTMENT</div><div class="sub">บันทึกเงินออม • ติดตามพอร์ตลงทุน</div></div><div class="pill">ข้อมูลส่วนตัวบนอุปกรณ์นี้</div></header>
+<h1>ภาพรวมการเงิน</h1><div class="muted small">ค่อย ๆ สร้างวินัยทางการเงินทีละวัน</div>
+<div class="cards">
+ <div class="card"><div class="muted small">เงินออมคงเหลือ</div><div class="metric green" id="savingsTotal">฿0.00</div><div class="small muted">เงินสด/เงินฝากที่บันทึก</div></div>
+ <div class="card"><div class="muted small">ต้นทุนพอร์ตหุ้น</div><div class="metric gold" id="investCost">฿0.00</div><div class="small muted">มูลค่าที่ลงทุนสะสมสุทธิ</div></div>
+ <div class="card"><div class="muted small">มูลค่าพอร์ตรวมโดยประมาณ</div><div class="metric" id="investValue">฿0.00</div><div class="small muted" id="profitLoss">กำไร/ขาดทุน: ฿0.00</div></div>
+</div>
+<div class="tabs"><button class="tab active" data-tab="save">เงินออม</button><button class="tab" data-tab="stocks">พอร์ตหุ้น</button><button class="tab" data-tab="history">ประวัติรายการ</button><button class="tab" data-tab="settings">ตั้งค่า/สำรองข้อมูล</button></div>
+<section id="save">
+ <div class="panel"><div class="sectionhead"><h2>เป้าหมายเงินออม</h2><span class="pill" id="goalPercent">0%</span></div>
+ <div class="metric" id="goalAmount">฿10,000.00</div><div class="progress"><i id="goalBar"></i></div><div class="small muted" id="goalCaption">ออมแล้ว ฿0 จากเป้าหมาย</div>
+ <div class="formgrid" style="margin-top:14px"><div><label>ตั้งเป้าหมาย (บาท)</label><input id="goalInput" type="number" min="1" value="10000"></div><div style="display:flex;align-items:end"><button class="primary" id="saveGoal">บันทึกเป้าหมาย</button></div></div></div>
+ <div class="panel"><h2>บันทึกเงินออม</h2><div class="formgrid"><div><label>ประเภทรายการ</label><select id="saveType"><option value="deposit">ฝากเงินเข้า</option><option value="withdraw">ถอนเงินออก</option></select></div><div><label>จำนวนเงิน (บาท)</label><input id="saveAmount" type="number" min="0.01" step="0.01" placeholder="เช่น 100"></div><div style="grid-column:1/-1"><label>หมายเหตุ</label><input id="saveNote" placeholder="เช่น เงินค่าขนม / รายได้พิเศษ"></div></div><div class="actions"><button class="primary" id="addSaving">บันทึกรายการ</button></div></div>
+</section>
+<section id="stocks" class="hidden">
+ <div class="note">ระบบนี้ใช้บันทึกและติดตามการลงทุน ไม่ได้ส่งคำสั่งซื้อขายแทนโบรกเกอร์ ราคาตลาดอัตโนมัติเป็นข้อมูลประกอบ อาจล่าช้าหรือดึงข้อมูลไม่สำเร็จ</div>
+ <div class="panel"><div class="sectionhead"><h2>เพิ่มรายการซื้อหุ้น / ETF</h2><span class="pill">USD ต่อหุ้น</span></div>
+ <div class="formgrid"><div><label>ชื่อย่อหุ้น (Ticker)</label><input id="ticker" placeholder="เช่น NVDA, VOO, GOOGL" autocapitalize="characters"></div><div><label>จำนวนหุ้น</label><input id="qty" type="number" min="0.000001" step="any" placeholder="เช่น 0.25"></div><div><label>ราคาซื้อต่อหุ้น (USD)</label><input id="buyPrice" type="number" min="0" step="any" placeholder="เช่น 180"></div><div><label>อัตราแลกเปลี่ยน (บาท/USD)</label><input id="fx" type="number" min="0" step="any" value="35"></div><div style="grid-column:1/-1"><label>วันที่ซื้อ</label><input id="buyDate" type="date"></div></div><div class="actions"><button class="primary" id="addBuy">บันทึกการซื้อ</button></div></div>
+ <div class="panel"><h2>บันทึกเงินปันผล</h2><div class="formgrid"><div><label>Ticker</label><input id="divTicker" placeholder="เช่น VOO"></div><div><label>เงินปันผลที่ได้รับ (บาท)</label><input id="divAmount" type="number" min="0.01" step="0.01" placeholder="เช่น 25"></div></div><div class="actions"><button id="addDividend">บันทึกปันผล</button></div></div>
+ <div class="panel"><div class="sectionhead"><h2>หุ้นที่ถืออยู่</h2><button id="refreshPrices">↻ อัปเดตราคา</button></div><div class="small muted" id="priceStatus">ราคาล่าสุดยังไม่ได้อัปเดต</div><div class="tablewrap"><table><thead><tr><th>หุ้น</th><th>จำนวน</th><th>ต้นทุน (บาท)</th><th>ราคาล่าสุด (USD)</th><th>มูลค่า (บาท)</th><th>กำไร/ขาดทุน</th></tr></thead><tbody id="holdings"><tr><td colspan="6" class="empty">ยังไม่มีรายการลงทุน</td></tr></tbody></table></div></div>
+</section>
+<section id="history" class="hidden"><div class="panel"><div class="sectionhead"><h2>ประวัติทั้งหมด</h2><button class="danger" id="clearHistory">ล้างประวัติทั้งหมด</button></div><div class="tablewrap"><table><thead><tr><th>วันที่</th><th>ประเภท</th><th>รายละเอียด</th><th>จำนวนเงิน (บาท)</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" class="empty">ยังไม่มีรายการ</td></tr></tbody></table></div></div></section>
+<section id="settings" class="hidden"><div class="panel"><h2>สำรองข้อมูล</h2><p class="muted small">ดาวน์โหลดไฟล์สำรองไว้ เผื่อเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์</p><div class="actions"><button class="primary" id="exportData">ดาวน์โหลดข้อมูลสำรอง</button><label class="tab" style="display:inline-flex;align-items:center;gap:6px;margin:0">นำเข้าข้อมูล<input id="importFile" type="file" accept="application/json" style="max-width:160px;padding:5px"></label></div></div>
+ <div class="panel"><h2>อัตราแลกเปลี่ยนเริ่มต้น</h2><label>บาทต่อ 1 USD (แก้ไขได้ในแบบฟอร์มซื้อหุ้น)</label><input id="fxSetting" type="number" value="35" min="0.01" step="any"></div>
+ <div class="note">ข้อมูลถูกเก็บใน Local Storage ของเบราว์เซอร์นี้ ไม่ได้ซิงก์ข้ามเครื่อง และอาจหายหากล้างข้อมูลเว็บไซต์หรือเปลี่ยนเบราว์เซอร์ โปรดดาวน์โหลดไฟล์สำรองเป็นระยะ</div></section>
+<footer>หมายเหตุ: เว็บไซต์นี้เป็นสมุดบันทึกส่วนตัวเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุนหรือระบบซื้อขายหลักทรัพย์ ตรวจสอบราคาจริง ค่าธรรมเนียม ภาษี และอัตราแลกเปลี่ยนกับผู้ให้บริการก่อนตัดสินใจทุกครั้ง</footer>
+</div>
+<script>
+const KEY='mySavingInvestment_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let db={goal:10000,savings:0,transactions:[],prices:{},fx:35};
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&typeof old==='object')db={...db,...old}}catch(e){}
+const $=id=>document.getElementById(id), money=n=>'฿'+(Number(n)||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function holdings(){const map={};for(const t of db.transactions){if(t.type!=='buy')continue;let h=map[t.ticker]||(map[t.ticker]={qty:0,cost:0});h.qty+=t.qty;h.cost+=t.qty*t.price*t.fx}
+ for(const [k,h] of Object.entries(map)){if(h.qty<=0){delete map[k];continue}h.avg=h.cost/h.qty;h.price=db.prices[k]??null;h.value=h.price==null?null:h.qty*h.price*(db.fx||35);h.pl=h.value==null?null:h.value-h.cost}return map}
+function render(){const hs=holdings();let cost=Object.values(hs).reduce((a,h)=>a+h.cost,0),value=Object.values(hs).reduce((a,h)=>a+(h.value??h.cost),0),hasPrice=Object.values(hs).some(h=>h.price!==null),pl=value-cost;
+ $('savingsTotal').textContent=money(db.savings);$('investCost').textContent=money(cost);$('investValue').textContent=money(value);$('profitLoss').textContent=(hasPrice?'กำไร/ขาดทุนโดยประมาณ: ':'มูลค่าใช้ต้นทุนโดยประมาณ: ')+money(pl);$('profitLoss').className='small '+(pl>=0?'positive':'negative');
+ $('goalAmount').textContent=money(db.goal);$('goalInput').value=db.goal;let pct=db.goal>0?Math.min(100,db.savings/db.goal*100):0;$('goalPercent').textContent=pct.toFixed(1)+'%';$('goalBar').style.width=pct+'%';$('goalCaption').textContent='ออมแล้ว '+money(db.savings)+' จากเป้าหมาย '+money(db.goal);
+ let rows=Object.entries(hs).map(([k,h])=>`<tr><td><b>${esc(k)}</b></td><td>${h.qty.toLocaleString('en-US',{maximumFractionDigits:6})}</td><td>${money(h.cost)}</td><td>${h.price==null?'—':'$'+h.price.toFixed(2)}</td><td>${h.value==null?'—':money(h.value)}</td><td class="${h.pl==null?'':h.pl>=0?'positive':'negative'}">${h.pl==null?'—':money(h.pl)}</td></tr>`).join('');
+ $('holdings').innerHTML=rows||'<tr><td colspan="6" class="empty">ยังไม่มีรายการลงทุน</td></tr>';
+ let hist=[...db.transactions].reverse().map(t=>{let desc=t.type==='buy'?`${t.ticker} ${t.qty} หุ้น @ $${t.price}`:t.type==='dividend'?`เงินปันผล ${t.ticker}`:`${t.note||'เงินออม'}`;let amount=t.type==='deposit'?t.amount:t.type==='withdraw'?-t.amount:t.type==='dividend'?t.amount:t.qty*t.price*t.fx;let label={buy:'ซื้อหุ้น',dividend:'เงินปันผล',deposit:'ฝากเงิน',withdraw:'ถอนเงิน'}[t.type];return `<tr><td>${esc(t.date)}</td><td>${label}</td><td>${esc(desc)}</td><td>${money(amount)}</td></tr>`}).join('');
+ $('historyRows').innerHTML=hist||'<tr><td colspan="4" class="empty">ยังไม่มีรายการ</td></tr>';$('fxSetting').value=db.fx||35;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(!b.dataset.tab)return;document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['save','stocks','history','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab))}));
+$('saveGoal').onclick=()=>{let n=+$('goalInput').value;if(n<=0)return alert('กรุณาใส่เป้าหมายมากกว่า 0');db.goal=n;persist()};
+$('addSaving').onclick=()=>{let amount=+$('saveAmount').value;if(amount<=0)return alert('กรุณาใส่จำนวนเงิน');let type=$('saveType').value;if(type==='withdraw'&&amount>db.savings)return alert('ยอดเงินออมไม่เพียงพอ');db.savings+=type==='deposit'?amount:-amount;db.transactions.push({type,amount,note:$('saveNote').value,date:today()});$('saveAmount').value='';$('saveNote').value='';persist()};
+$('addBuy').onclick=()=>{let ticker=$('ticker').value.trim().toUpperCase(),qty=+$('qty').value,price=+$('buyPrice').value,fx=+$('fx').value;if(!/^[A-Z0-9.^-]{1,12}$/.test(ticker)||qty<=0||price<=0||fx<=0)return alert('กรุณาตรวจสอบ Ticker จำนวนหุ้น ราคา และอัตราแลกเปลี่ยน');db.fx=fx;db.transactions.push({type:'buy',ticker,qty,price,fx,date:$('buyDate').value||today()});$('ticker').value='';$('qty').value='';$('buyPrice').value='';persist()};
+$('addDividend').onclick=()=>{let ticker=$('divTicker').value.trim().toUpperCase(),amount=+$('divAmount').value;if(!ticker||amount<=0)return alert('กรุณากรอก Ticker และเงินปันผล');db.transactions.push({type:'dividend',ticker,amount,date:today()});$('divTicker').value='';$('divAmount').value='';persist()};
+$('refreshPrices').onclick=async()=>{const symbols=Object.keys(holdings());if(!symbols.length)return alert('ยังไม่มีหุ้นในพอร์ต');$('priceStatus').textContent='กำลังลองดึงราคาล่าสุด...';let ok=0;for(const s of symbols){try{const r=await fetch('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(s)+'?range=1d&interval=1m');if(!r.ok)throw Error('network');const j=await r.json(),v=j.chart.result[0].meta.regularMarketPrice;if(typeof v==='number'){db.prices[s]=v;ok++}}catch(e){}}persist();$('priceStatus').textContent=ok?`อัปเดตราคาได้ ${ok}/${symbols.length} หุ้น • ${new Date().toLocaleString('th-TH')}`:'ดึงราคาอัตโนมัติไม่สำเร็จในเบราว์เซอร์นี้ (อาจติดข้อจำกัดแหล่งข้อมูล) สามารถกรอกราคาล่าสุดเองหรือใช้ไฟล์สำรองได้';};
+$('clearHistory').onclick=()=>{if(confirm('ต้องการลบรายการทั้งหมดใช่ไหม? การกระทำนี้ย้อนกลับไม่ได้')){db={goal:10000,savings:0,transactions:[],prices:{},fx:35};persist()}};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-saving-investment-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.transactions)||typeof d.savings!=='number')throw Error();db={...db,...d};persist();alert('นำเข้าข้อมูลเรียบร้อย')}catch(err){alert('ไฟล์ไม่ถูกต้อง')}e.target.value=''};
+$('fxSetting').onchange=()=>{let n=+$('fxSetting').value;if(n>0){db.fx=n;persist()}};
+$('buyDate').value=today();$('fx').value=db.fx||35;render();
+</script></body></html>
